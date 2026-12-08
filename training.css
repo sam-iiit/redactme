@@ -1,0 +1,112 @@
+/* A dark course header anchors a light working surface for lessons and files. */
+:root {
+  --course-night: #101c25;
+  --course-ink: #142630;
+  --course-muted: #51636c;
+  --course-accent: #1b6b57;
+  --course-paper: #f3f6f5;
+  --course-border: #d4e0dc;
+}
+body { background: var(--course-paper); color: var(--course-ink); }
+.app-header { background: var(--course-night); border-color: #29404b; padding-inline: max(22px, calc((100vw - 1260px) / 2)); gap: 32px; }
+.app-header .brand { color: #f0fffa; font-size: 1rem; }
+.app-header .nav-button, .app-header .more-menu > summary { color: #bbcdd6; font-size: .875rem; }
+.app-header .nav-button:hover, .app-header .nav-button.active { color: #e1fff0; }
+.app-header .nav-button.active { border-bottom-color: #74ddad; }
+.app-header .more-menu[open] > summary { color: #e1fff0; }
+.app-header .more-menu > div { background: #1d313d; border-color: #39515d; }
+.app-header .more-menu .nav-button:hover, .app-header .more-menu .nav-button.active { background: #29454f; color: #e1fff0; }
+.view-roadmap, .view-path-room, .view-path-notebook { max-width: 1320px; padding-bottom: 48px; }
+.button.primary { background: #17644f; border-color: #17644f; }
+.button.primary:hover { background: #11503e; border-color: #11503e; }
+.button:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible { outline-color: #29816b; }
+
+.course-overview {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .43fr); gap: 36px;
+  align-items: center; padding: clamp(24px, 5vw, 62px); border-radius: 10px; margin-bottom: 34px; overflow: hidden;
+  background: radial-gradient(ellipse at 100% 110%, #244f49 0%, transparent 58%), var(--course-night);
+  color: #f0fbf6; border: 1px solid #253d46;
+}
+.course-overview h1 { font-size: clamp(2.15rem, 5vw, 3.65rem); line-height: 1.06; letter-spacing: -.055em; margin: 0 0 15px; }
+.course-overview-copy p { color: #bfd1d7; font-size: 1rem; max-width: 47ch; margin: 0; }
+.course-progress-panel { border-left: 1px solid #466360; padding: 8px 0 8px 26px; }
+.course-progress-panel label { color: #d1e4e2; display: block; font-size: .875rem; margin-bottom: 8px; }
+.course-progress-panel strong { color: #91e6b9; font: 600 2.2rem/1.2 Consolas, monospace; }
+.course-progress-panel strong span { font: 400 .875rem Arial, sans-serif; color: #d1e4e2; }
+.course-progress-panel progress { display: block; appearance: none; width: 100%; height: 7px; margin-top: 14px; border: 0; background: #385450; border-radius: 8px; overflow: hidden; }
+.course-progress-panel progress::-webkit-progress-bar { background: #385450; }
+.course-progress-panel progress::-webkit-progress-value { background: #91e6b9; }
+.course-progress-panel progress::-moz-progress-bar { background: #91e6b9; }
+.course-path-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 305px); gap: 28px; }
+.roadmap-steps > h2 { font-size: 1.3rem; margin: 0 0 20px; }
+.roadmap-phase { margin: 0 0 24px; }
+.roadmap-phase > h3 { font-size: .875rem; margin: 0 0 8px; color: #334d56; }
+.roadmap-phase ol { padding: 0; margin: 0; list-style: none; border: 1px solid var(--course-border); border-radius: 7px; overflow: hidden; background: white; }
+.roadmap-room { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--course-border); }
+.roadmap-room:last-child { border-bottom: 0; }
+.roadmap-room.current { background: #edf8f1; box-shadow: inset 3px 0 #248364; }
+.roadmap-room.locked { background: #f8faf9; }
+.room-position { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #c3d5ce; border-radius: 5px; font: .8125rem Consolas, monospace; color: #465e61; }
+.roadmap-room.current .room-position, .roadmap-room.complete .room-position { background: #d7f2e4; color: #19533f; border-color: #a5cdbb; }
+.roadmap-room-copy h3 { font-size: 1rem; margin: 0 0 2px; color: #1b3540; }
+.roadmap-room-copy p { font-size: .875rem; color: var(--course-muted); margin: 0 0 4px; }
+.roadmap-status { font-size: .8125rem; color: #435a62; }
+.roadmap-room.current .roadmap-status, .roadmap-room.complete .roadmap-status { color: #17644f; }
+.course-next { align-self: start; position: sticky; top: 16px; }
+.course-next-panel { background: #fff; border: 1px solid var(--course-border); border-top: 3px solid #248364; border-radius: 7px; padding: 22px; margin-bottom: 12px; }
+.course-next-label { color: #17644f; margin: 0 0 8px; font-size: .875rem; font-weight: 700; }
+.course-next-panel h2 { font-size: 1.3rem; margin: 0 0 10px; line-height: 1.3; }
+.course-next-panel p:not(.course-next-label) { font-size: .9375rem; color: var(--course-muted); }
+.course-next-panel button { width: 100%; }
+.course-next > .text-button { display: block; padding: 8px 4px; font-size: .875rem; color: #215948; }
+.course-path-grid .button, .room-check-actions .button, .room-task-preview .button, .room-save-actions .button, .room-completion .button { font-size: .875rem; min-height: 40px; }
+.room-page-heading { padding: 20px 24px; border: 1px solid #29434d; background: var(--course-night); color: #f0fbf6; border-radius: 8px; margin-bottom: 18px; }
+.room-page-heading h1 { font-size: clamp(1.6rem, 3vw, 2.35rem); color: #f0fbf6; font-weight: 600; }
+.room-page-heading .path-breadcrumb, .room-page-heading > div > p:last-child { color: #bfd1d7; font-size: .875rem; }
+.room-page-heading .text-button { color: #a7e7c6; font-size: .875rem; }
+.room-view-tabs { background: #233a45; border-color: #48626e; }
+.room-view-tabs button { color: #d3e1e7; border-color: #48626e; font-size: .875rem; min-height: 42px; }
+.room-view-tabs button[aria-pressed=true] { background: #d7f2e4; color: #153d31; }
+.room-outline > button, .room-outline > p { font-size: .875rem; color: #36515c; }
+.room-outline > button small { font-size: .8125rem; color: #4f6570; }
+.room-outline > button.selected { background: #dcefe5; color: #194b3a; }
+.room-reading > section:not(.room-task-preview) { padding-left: 0; }
+.room-reading > section p { font-size: 1rem; line-height: 1.7; color: #3e525c; }
+.room-reading > section h2, .room-worked summary { color: #183d42; font-weight: 600; }
+.room-worked summary, .room-worked > p, .room-remember p, .room-task-preview dl, .room-task-preview ul, .room-task-preview dt { font-size: .9375rem; }
+.room-worked pre { background: #162631; border-color: #294651; color: #d9ebe3; font-size: .875rem; }
+.room-task-preview, .room-task-review { border-color: var(--course-border); border-radius: 7px; }
+.room-lab-brief { background: #e6f2eb; border-color: #bdd8c9; border-radius: 7px; }
+.room-lab-brief strong, .room-lab-brief li { color: #284e43; font-size: .875rem; }
+.room-lab-brief ul { margin: 4px 0 0; padding-left: 18px; }
+.training-lab .sandbox-inspector-heading h2, .training-lab .sandbox-panel-header strong { font-size: .9375rem; }
+.training-lab .sandbox-file-toolbar { min-height: 40px; height: auto; flex-wrap: wrap; }
+.training-lab .sandbox-file-toolbar button, .training-lab .finding-decisions button, .training-lab .sandbox-filters button { font-size: .8125rem; }
+.training-lab .sandbox-filters { flex-wrap: wrap; column-gap: 9px; }
+.room-feedback-heading h2 { color: #213f48; font-weight: 600; }
+.room-feedback-heading span, .room-check-details > summary { color: #415e66; font-size: .875rem; }
+.room-check-item { gap: 14px; }
+.room-check-item > span, .room-check-item.passed > span { color: #804a20; background: #fff3e8; font-size: .8125rem; width: 55px; text-align: center; border-radius: 4px; padding: 3px 0; flex: 0 0 55px; }
+.room-check-item.passed > span { color: #19533f; background: #e4f4eb; }
+.room-check-item p, .room-check-item strong, .room-task-review > label > span, .room-task-review > label strong, .room-task-review textarea { color: #334f59; font-size: .9375rem; }
+.room-save-actions { justify-content: flex-end; }
+.room-completion strong, .room-completion p { color: #285643; font-size: .875rem; }
+@media (max-width: 760px) {
+  .app-header { gap: 12px; }
+  .app-header > nav { gap: 15px; }
+  .course-overview, .course-path-grid { grid-template-columns: 1fr; gap: 18px; }
+  .course-progress-panel { border-left: 0; border-top: 1px solid #466360; padding: 14px 0 0; }
+  .course-next { grid-row: 1; position: static; }
+  .course-next-panel { padding: 16px; }
+  .course-next > .text-button { display: inline-block; margin-right: 12px; }
+}
+@media (max-width: 470px) {
+  .app-header { gap: 0; }
+  .app-header > nav { gap: 12px; }
+  .app-header .nav-button, .app-header .more-menu > summary { font-size: .8125rem; }
+  .roadmap-room { grid-template-columns: 30px minmax(0, 1fr); padding: 12px; gap: 8px 12px; }
+  .roadmap-room > button { grid-column: 2; justify-self: start; }
+  .room-check-item { gap: 8px; }
+}
+
+.room-save-actions #room-revise { margin-right: auto; font-size: .875rem; }

@@ -1,0 +1,370 @@
+/* The same grid and surfaces run through the course and its workspaces. */
+:root {
+  --grid-x: 0px;
+  --grid-y: 0px;
+  --surface-navy: #0b2340;
+  --surface-line: #a5cdff15;
+  --surface-grid: 28px;
+}
+body {
+  isolation: isolate;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 70% 0%, #153c66 0%, transparent 68%) fixed,
+    var(--surface-navy);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: -12px;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--surface-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--surface-line) 1px, transparent 1px);
+  background-size: var(--surface-grid) var(--surface-grid);
+  transform: translate3d(var(--grid-x), var(--grid-y), 0);
+}
+.app-header {
+  background: #0a213d;
+  border-color: #345578;
+}
+.app-header .brand { color: #eef7ff; }
+.app-header .nav-button { color: #c5dbf2; }
+.app-header .nav-button:hover, .app-header .nav-button.active { color: #fff; }
+.app-header .nav-button.active { border-bottom-color: #86ceff; }
+
+.landing-hero, .course-overview, .skill-map, .room-page-heading,
+.view-resources .path-page-heading, .view-path-notebook .path-page-heading,
+.view-workspace .sandbox-heading,
+.view-lab-orientation .lab-home-heading, .view-lab-assessment .lab-home-heading {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(118deg, #0b2340, #123a64);
+  color: #f1f7ff;
+}
+.course-overview, .room-page-heading,
+.view-resources .path-page-heading, .view-path-notebook .path-page-heading,
+.view-workspace .sandbox-heading,
+.view-lab-orientation .lab-home-heading, .view-lab-assessment .lab-home-heading {
+  border: 1px solid #2b5278;
+}
+.view-resources .path-page-heading, .view-path-notebook .path-page-heading,
+.view-workspace .sandbox-heading,
+.view-lab-orientation .lab-home-heading, .view-lab-assessment .lab-home-heading {
+  padding: clamp(18px, 3vw, 35px);
+  border-radius: 2px;
+}
+.view-resources .path-page-heading h1, .view-path-notebook .path-page-heading h1,
+.view-workspace .sandbox-heading h1,
+.view-lab-orientation .lab-home-heading h1, .view-lab-assessment .lab-home-heading h1 {
+  color: #fff;
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
+  letter-spacing: -.025em;
+}
+.view-resources .path-page-heading p, .view-path-notebook .path-page-heading p,
+.view-workspace .sandbox-heading p,
+.view-lab-orientation .lab-home-heading p, .view-lab-assessment .lab-home-heading p,
+.view-lab-assessment .lab-home-heading .eyebrow {
+  color: #d0e3f6;
+}
+.view-lab-orientation .subpage-back, .view-lab-assessment .subpage-back {
+  color: #c7e8ff;
+}
+.view-workspace .sandbox-heading .button,
+.view-path-notebook .path-page-heading .button.secondary,
+.view-lab-assessment .lab-home-heading .button.secondary {
+  background: #e4f1fd;
+  border-color: #aac9e5;
+  color: #143e63;
+}
+.room-reading {
+  background: #fff;
+  border: 1px solid #cddcec;
+  padding: clamp(16px, 3vw, 30px);
+}
+.room-outline { border-color: #c4d6e8; }
+.room-task-preview, .room-worked, .mentor-studio, .assessment-task,
+.assessment-stage, .orientation-intro, .path-notebook-list > article,
+.sandbox-metrics, .sandbox-studio, .sandbox-inspector, .room-task-review {
+  border-color: #c8d9eb;
+}
+.mentor-steps { background: #e9f2fb; border-color: #bed3e9; }
+.mentor-steps button { color: #365774; }
+.mentor-steps button.selected { background: #0f497b; color: #fff; }
+.mentor-controls { background: #edf5fc; border-color: #c7d9ea; }
+.mentor-panes pre, .assessment-editors pre { background: #102944; color: #e1effb; }
+.assessment-notice { border-color: #397eae; background: #e6f2fd; color: #284a68; }
+.view-workspace .sandbox-context { background: #f8fbff; border: 1px solid #c9d9ea; padding-inline: 14px; }
+.sandbox-file-toolbar, .sandbox-editor-footer { background: #f2f7fc; border-color: #cddbeb; }
+.sandbox-code-frame, .sandbox-highlighted, .sandbox-code-frame textarea { background: #f4f8fc; }
+.sandbox-gutter { color: #577592; background: #e6eff8; border-color: #cfdeed; }
+.sandbox-output-frame textarea { color: #243d58; }
+.sandbox-finding.selected { background: #edf5ff; border-left-color: #2582ce; }
+.completion-badge { border-color: #7badd6; }
+@media (max-width: 650px) {
+  .app-header > nav { border-top-color: #375879; }
+  .view-path-notebook .path-page-heading, .view-lab-assessment .lab-home-heading { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  body::before { transform: none; }
+}
+@media print {
+  body { background: #fff; }
+  body::before { display: none; }
+}
+
+/* Progress colors describe the suggested order across the map and path views. */
+.skill-map { --next-room: #73bfff; --finished-room: #7de0ab; --later-room: #aab5c3; }
+.map-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 14px 0 0; padding: 0; list-style: none; font-size: .75rem; }
+.map-key li { display: inline-flex; align-items: center; gap: 6px; }
+.map-key li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.skill-map .current { --room-accent: var(--next-room); }
+.skill-map .complete { --room-accent: var(--finished-room); }
+.skill-map .later { --room-accent: var(--later-room); }
+.map-key li, .skill-map .map-room-status { color: var(--room-accent); }
+.skill-map .map-room { border-left-color: var(--room-accent); }
+.skill-map .map-room.current { background: #123e67; }
+.skill-map .map-room.complete { background: #143d36; border-color: #3c7764; border-left-color: var(--room-accent); }
+.skill-map .map-room.later { background: #252f3d; border-color: #536072; border-left-color: var(--room-accent); }
+.skill-map .map-room.later .map-level { color: var(--later-room); }
+.skill-map .map-room:hover, .skill-map .map-room:focus-visible { border-color: var(--room-accent); box-shadow: inset 0 0 0 1px var(--room-accent); }
+.roadmap-room.complete { background: #ecf7f1; box-shadow: inset 3px 0 #31875b; }
+.roadmap-room.complete .roadmap-status, .room-outline button.complete small { color: #256647; }
+.roadmap-room.later { background: #f0f2f5; box-shadow: inset 3px 0 #a8b3c0; }
+.roadmap-room.later .roadmap-status, .room-outline button.later small { color: #536172; }
+.room-outline button.current small { color: #075a9a; }
+.progress-rooms li.done { background: #7de0ab; }
+.progress-rooms li:not(.done):not(.next) { background: #657388; }
+
+/* One continuous grid carries through page gutters, gaps, and the roadmap. */
+.landing-hero, .view-roadmap .course-overview, .skill-map {
+  background: transparent;
+  border: 0;
+}
+.landing-hero, .view-roadmap .course-overview { border-bottom: 1px solid #86b9e142; }
+.app-header { background: #0a213de8; }
+.landing-options > h2, .roadmap-steps > h2 { color: #eef7ff; }
+main > .subpage-back, .badge-tools .subpage-back, .course-next > .text-button,
+main > .home-footnote, .path-human-rubric > summary, .notebook-rubric > summary {
+  color: #c6e4ff;
+}
+.standalone-sandbox, .training-lab, .room-outline, .path-human-rubric[open], .notebook-rubric[open] {
+  background: #fff;
+  border: 1px solid #b8cde4;
+  border-radius: 3px;
+}
+.standalone-sandbox > .sandbox-heading { margin: 0 0 18px; }
+.standalone-sandbox, .training-lab { padding: clamp(10px, 1.8vw, 22px); }
+.room-outline { padding: 14px; }
+.path-human-rubric[open], .notebook-rubric[open] { padding: 14px; }
+.path-human-rubric[open] > summary, .notebook-rubric[open] > summary { color: #23547e; }
+main :is(button, a, summary):focus-visible {
+  outline-color: #3799ec;
+}
+
+.sandbox-editing > .room-check-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  padding: 12px clamp(10px, 1.5vw, 18px);
+  background: #f5f9fd;
+  border-top: 1px solid #d5e2ef;
+}
+
+/* Pastel track labels frame the progress states. */
+.map-data-handling, [data-track-theme="data-handling"] { --track-color: #dcb89b; --track-paper: #f3e3d5; --track-ink: #533c31; --track-outline: #a67c60; }
+.map-de-identification, [data-track-theme="de-identification"] { --track-color: #a6c6b5; --track-paper: #deebe3; --track-ink: #294a40; --track-outline: #648778; }
+.map-tokenization, [data-track-theme="tokenization"] { --track-color: #bdb0d3; --track-paper: #eae3f2; --track-ink: #4d3c61; --track-outline: #827199; }
+.map-branch > header {
+  background: var(--track-paper);
+  border-color: var(--track-color);
+  border-top-width: 2px;
+  color: var(--track-ink);
+}
+.map-branch > header p, .map-branch > header span { color: var(--track-ink); }
+.map-branch .map-level { color: var(--track-color); }
+.skill-map .map-branch .map-room {
+  border-top-color: var(--track-color);
+}
+.skill-map .map-branch .map-room.later {
+  background: #2b3038;
+  border: 1px solid color-mix(in srgb, var(--track-color) 62%, #4e5868);
+}
+.skill-map .map-branch .map-room.current {
+  background: color-mix(in srgb, #163653 82%, var(--track-color));
+}
+.course-path-grid[data-track-theme] .roadmap-room.current { background: var(--track-paper); }
+.course-path-grid[data-track-theme] .roadmap-room.later {
+  background: #f0f2f5;
+  box-shadow: inset 0 0 0 1px var(--track-outline);
+}
+.skill-map .map-branch .map-room.later .map-level { color: var(--later-room); }
+.skill-map .map-branch .map-room:hover, .skill-map .map-branch .map-room:focus-visible {
+  border-top-color: var(--track-color);
+}
+.skill-map .map-branch .map-room.later:is(:hover, :focus-visible) {
+  border-color: var(--track-color);
+  box-shadow: none;
+}
+.map-branch .map-track-link {
+  background: color-mix(in srgb, var(--track-paper) 94%, #fff);
+  color: var(--track-ink);
+  border-color: var(--track-color);
+}
+.map-branch .map-track-link:hover { background: #fff; }
+.course-overview[data-track-theme], .room-page-heading[data-track-theme] {
+  border-top: 3px solid var(--track-color, #8bc8ff);
+}
+.course-path-grid[data-track-theme] .roadmap-phase ol { border-top: 3px solid var(--track-color); }
+@media (max-width: 440px) {
+  .sandbox-editing > .room-check-actions { justify-content: stretch; }
+  .room-check-actions .button { flex: 1 1 auto; }
+}
+
+.app-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: 1.375rem;
+  letter-spacing: -.045em;
+}
+.redact-mark { display: block; width: 30px; height: 30px; flex: none; }
+@media (max-width: 650px) {
+  .app-header .brand { gap: 8px; font-size: 1.25rem; }
+  .redact-mark { width: 27px; height: 27px; }
+}
+
+.privacy-guide { margin: 18px 0; }
+.privacy-guide > h2 { margin-bottom: 15px; }
+.privacy-terms, .privacy-law-grid { display: grid; gap: 12px; }
+.privacy-terms { margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.privacy-law-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.privacy-terms > div, .privacy-law-grid > article {
+  padding: 15px;
+  background: #f5f9fe;
+  border: 1px solid #cfdfef;
+  border-top: 2px solid #4187bf;
+}
+.privacy-guide :is(dt, h3) { margin: 0 0 7px; font-size: 1rem; font-weight: 650; color: #133653; }
+.privacy-guide :is(dt, h3) span { display: block; margin-top: 2px; font-size: .8125rem; color: #425f7a; font-weight: 500; }
+.privacy-guide :is(dt, h3) > a {
+  color: #075891;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.privacy-guide :is(dt, h3) > a:hover { color: #103856; }
+.privacy-guide dd { margin: 0; }
+.privacy-law-grid article { display: flex; flex-direction: column; align-items: flex-start; }
+.privacy-law-grid article p { flex: 1; }
+.privacy-guide .privacy-in-practice { padding: 12px 14px; margin: 14px 0 0; background: #eaf4ff; border-left: 3px solid #4187bf; }
+@media (max-width: 760px) { .privacy-law-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .privacy-terms { grid-template-columns: 1fr; } }
+
+@media (min-width: 561px) {
+  .privacy-terms > div {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .privacy-term-art { display: grid; }
+}
+.privacy-guide .privacy-term-art { margin: 12px 0; }
+.privacy-visual {
+  --diagram-accent: #a5d5ff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 84px;
+  padding: 12px;
+  border-radius: 4px;
+  background-color: #102944;
+  background-image: linear-gradient(#a5cdff0f 1px, transparent 1px), linear-gradient(90deg, #a5cdff0f 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: #f3f8ff;
+  font-size: .8125rem;
+  line-height: 1.35;
+}
+.privacy-visual span, .privacy-visual code { min-width: 0; overflow-wrap: anywhere; }
+.privacy-visual code { font-size: .8125rem; }
+.privacy-flow > span, .privacy-match > span, .privacy-rule > span {
+  padding: 6px 8px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: #132c48;
+  color: var(--diagram-accent);
+}
+.privacy-flow { flex-wrap: wrap; }
+.privacy-flow > span + span::before { content: "→ "; }
+.privacy-match { --diagram-accent: #94ebd0; flex-wrap: wrap; }
+.privacy-match small { display: block; color: #eef8ff; }
+.privacy-fields { --diagram-accent: #ffca76; flex-direction: column; align-items: stretch; gap: 4px; }
+.privacy-fields > span { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.privacy-fields i { width: 32px; height: 7px; flex-shrink: 0; border-radius: 1px; background: var(--diagram-accent); }
+.privacy-record { --diagram-accent: #e3c8ff; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; }
+.privacy-record-title { color: var(--diagram-accent); font-weight: 600; }
+.privacy-record b { margin: 0 8px; color: var(--diagram-accent); }
+.privacy-rule { width: 100%; justify-content: center; margin: 5px 0 12px; align-self: stretch; }
+.privacy-rule.hipaa { --diagram-accent: #97e5d4; }
+.privacy-rule.ccpa { --diagram-accent: #ffca76; }
+.privacy-rule.gdpr { --diagram-accent: #dfc8ff; }
+.privacy-rule b { color: var(--diagram-accent); }
+
+.sandbox-presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: #eef5fd;
+  border: 1px solid #bfd3e8;
+  border-radius: 3px;
+}
+.sandbox-presets fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.sandbox-presets legend { margin-bottom: 7px; padding: 0; color: #163a5a; font-weight: 650; }
+.sandbox-preset-options, .sandbox-preset-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.sandbox-preset-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 5px 9px;
+  background: white;
+  border: 1px solid #c5d8eb;
+  border-radius: 3px;
+  color: #204765;
+}
+.sandbox-preset-options label:has(:checked) { background: #d9ebff; border-color: #6b9ac5; }
+.sandbox-preset-options input { margin: 0; accent-color: #005bb8; }
+.sandbox-presets p { margin: 7px 0 0; color: #405e76; }
+.sandbox-preset-buttons > button { min-height: 38px; }
+
+.sandbox-workflows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: fit-content;
+  margin: 0 0 12px;
+  padding: 4px;
+  background: #eaf2fb;
+  border: 1px solid #c5d8ec;
+  border-radius: 4px;
+}
+.sandbox-workflows button {
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: #355674;
+  font-weight: 600;
+}
+.sandbox-workflows button[aria-pressed="true"] {
+  background: #fff;
+  color: #0e477c;
+  border-color: #a0c6e6;
+}
+.standalone-sandbox[data-workflow="auto"] .sandbox-studio { grid-template-columns: minmax(0, 1fr); }
